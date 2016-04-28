@@ -33,9 +33,11 @@ Alright, so lets take a look at what is going on here. We have a function from t
 Once we have gotten into the anonymous function we have placed an if statement to check what the message was. Remember, we choose to name or key-value pair `'message': 'saveOptions'` so when we do the check, we can use our key as a dot operator from the request object. So we check if the value of `message` is equal to `saveOptions`. Once we know that the message received was the one we sent, we save our options. After saving our options, we want to make sure that we send a response to the script that called the message. This is the only way the script will know if it succeeded or not!
 
 Now if you look up at the `options.js` script you will see the console.log statement where we use the response we set to log out the message. There are other things that you can do, for instance you could print out the error if there was one by using `chrome.runtime.lastError`, and you will see I use that extensively throughout the code. One thing to note though is that you want to check if there was an error before printing the error. Use the below block of code:
+
     if (chrome.runtime.lastError) {
         console.log(chrome.runtime.lastError);
     }
+
 The reason I say this is because if you fail to check if there is an error first, it will log whatever the last error was, even if you haven't caused any errors! (I know that sounds a little confusing, but trust me!).
 
 Now you know how message passing works and hopefully this has given you some better insight into how the extension works! If you have questions please feel free to contact me or check out the Chrome Developer Documentation!
