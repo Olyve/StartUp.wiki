@@ -1,0 +1,1 @@
+Event driven programming is not a new concept, but it is a very important concept that helps with languages that utilize asynchronous operations. In this article I will do my best to explain what event driven program is and how it is beneficial and necessary.
